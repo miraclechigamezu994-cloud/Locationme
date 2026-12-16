@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ask for Permission to Show Location</title>
+</head>
+<body>
+<h2>Show Me Your Location</h2>
+<button id="btn">Get My Location</button>
+<script>
+document.getElementById('btn').addEventListener('click', async function(){
+  if(!navigator.geolocation) {
+    alert("Geolocation not supported in this browser.");
+    return;
+  }
+  try {
+    const pos = await new Promise((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(resolve, reject);
+    });
+    document.body.innerHTML = `<p>Found! Latitude: ${pos.coords.latitude}, Longitude: ${pos.coords.longitude}</p>`;
+  } catch(e){
+    document.body.innerHTML = `<p>Couldn't get location: ${e.message}</p>`;
+  }
+});
+</script>
+</body>
+</html>
